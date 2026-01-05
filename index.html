@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tabungan</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body>
+    <div class="nav">
+      <h1>Selamat Datang <span id="username"></span></h1>
+      <button type="button" id="btnProfile" onclick="openProfile()">
+        Profile
+      </button>
+    </div>
+
+    <div class="box-user">
+      <div class="container-box">
+        <h2>Masukan Nama dan Uang Tabuangan Anda</h2>
+        <p class="message"></p>
+        <form onsubmit="handelUser(event)" id="formProduk">
+          <div>
+            <label>Username</label>
+            <input type="text" id="user" placeholder="Masukkan nama..." />
+          </div>
+          <div>
+            <label>Tabungan</label>
+            <input type="text" id="tabungan" placeholder="Masukkan harga..." />
+          </div>
+          <div class="btn-inp">
+            <button type="submit" class="btn-submit">Simpan Data</button>
+            <button type="button" class="btn-close" onclick="closeProfile()">
+              Close
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="container-tabungan">
+      <div class="wrapper-info">
+        <div class="card-tabungan">
+          <div class="card-tabungan-header">
+            <p>Total Uang Tabungan</p>
+            <i class="fa-solid fa-credit-card"></i>
+          </div>
+          <h2 id="totalUang">Rp. 0</h2>
+        </div>
+        <div class="card-tabungan">
+          <div class="card-tabungan-header">
+            <p>Total Pengeluaran</p>
+            <i class="fa-solid fa-circle-minus"></i>
+          </div>
+          <h2 id="totalPengeluaran">Rp. 0</h2>
+        </div>
+        <div class="card-tabungan">
+          <div class="card-tabungan-header">
+            <p>Total Tabungan</p>
+            <i class="fa-solid fa-money-bill-trend-up"></i>
+          </div>
+          <h2 id="totalTabungan">Rp. 0</h2>
+        </div>
+      </div>
+
+      <button class="btn-submit" onclick="handelBox()">Submit</button>
+
+      <div class="table-container">
+        <table class="custom-table">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th style="text-align: center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="tBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="container-inp">
+      <div class="box-inp">
+        <h2>Masukan tabungan atau pengeluaran anda</h2>
+        <p class="message"></p>
+        <form onsubmit="handelInp(event)" id="formProduk">
+          <div>
+            <label>Nama</label>
+            <input type="text" id="namaProduk" placeholder="Masukkan nama..." />
+          </div>
+          <div>
+            <label>Price</label>
+            <input
+              type="text"
+              id="productPrice"
+              placeholder="Masukkan harga..."
+            />
+          </div>
+          <h3 class="status">Status</h3>
+          <div>
+            <input type="checkbox" id="tabungan" />
+            <label for="tabungan">Tabungan</label>
+          </div>
+          <div>
+            <input type="checkbox" id="pengeluaran" />
+            <label for="pengeluaran">Pengeluaran</label>
+          </div>
+          <div class="btn-inp">
+            <button type="submit" class="btn-submit">Simpan Data</button>
+            <button type="button" class="btn-close" onclick="closeInp()">
+              Close
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
