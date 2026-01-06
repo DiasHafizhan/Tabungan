@@ -32,7 +32,7 @@
           </div>
           <div>
             <label>Tabungan</label>
-            <input type="text" id="tabungan" placeholder="Masukkan harga..." />
+            <input type="text" id="uang" placeholder="Masukkan harga..." />
           </div>
           <div class="btn-inp">
             <button type="submit" class="btn-submit">Simpan Data</button>
@@ -90,7 +90,7 @@
     <div class="container-inp">
       <div class="box-inp">
         <h2>Masukan tabungan atau pengeluaran anda</h2>
-        <p class="message"></p>
+        <p class="messageInp"></p>
         <form onsubmit="handelInp(event)" id="formProduk">
           <div>
             <label>Nama</label>
@@ -121,6 +121,10 @@
           </div>
         </form>
       </div>
+    </div>
+
+    <div id="notification" class="actif">
+      <p>Masukan nama & uang Tabuangan anda terlebih dahulu</p>
     </div>
 
     <script src="app.js"></script>

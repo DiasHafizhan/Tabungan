@@ -27,18 +27,18 @@ function handelUser(e) {
   e.preventDefault();
 
   const usernameInp = document.getElementById('user');
-  const tabunganInp = document.getElementById('tabungan');
+  const tabunganInp = document.getElementById('uang');
   let tabunganBersih = tabunganInp.value.replace(/\./g, "");
 
   let username = usernameInp.value;
-  let uang = parseInt(tabunganBersih) || 0;
+  let uangBersih = parseInt(tabunganBersih) || 0;
 
-  if (!username.trim() || !uang) {
+  if (!username.trim() || !uangBersih) {
     alert.textContent = 'Username dan Jumlah Tabungan tidak boleh kosong'
     return
   }
 
-  user.push({ username, uang })
+  user.push({ username, uangBersih })
   localStorage.setItem('currentUser', JSON.stringify(user))
 
   closeProfile()
@@ -53,11 +53,8 @@ function closeProfile() {
 
 
 
-
-
-
 let table = JSON.parse(localStorage.getItem('history')) || [];
-const message = document.querySelector('.message');
+const message = document.querySelector('.messageInp');
 const totalUang = document.getElementById('totalUang');
 const totalPengeluaran = document.getElementById('totalPengeluaran');
 const totalTabungan = document.getElementById('totalTabungan');
@@ -67,10 +64,9 @@ document.addEventListener('DOMContentLoaded', loadTable)
 
 function updateTotal() {
   // const user = JSON.parse(localStorage.getItem('currentUser'))
-  totalUang.textContent = `Rp. ${user[0].uang.toLocaleString()}`
+  totalUang.textContent = `Rp. ${user[0].uangBersih.toLocaleString()}`
 
-  total = user[0].uang
-  console.log(total)
+  total = user[0].uangBersih
   totalPg = 0
   totalTb = 0
 
@@ -83,11 +79,10 @@ function updateTotal() {
       totalPengeluaran.textContent = `-Rp. ${totalPg.toLocaleString()}`
       return
     } else if (item.tabungan) {
-      console.log(item.tabungan)
       total += item.price
       totalTb += item.price
       totalUang.textContent = `Rp. ${total.toLocaleString()}`
-      totalTabungan.textContent = `+${totalTb.toLocaleString()}`
+      totalTabungan.textContent = `Rp. +${totalTb.toLocaleString()}`
       return
     }
   })
@@ -123,101 +118,66 @@ function loadTable() {
 }
 
 
+
+function notif() {
+}
+
 function handelInp(e) {
   e.preventDefault();
-  
+
+  const user = JSON.parse(localStorage.getItem('currentUser'));
   const namaInp = document.getElementById('namaProduk');
   const priceInp = document.getElementById('productPrice');
   const tabunganInp = document.getElementById('tabungan');
   const pengeluaranInp = document.getElementById('pengeluaran');
 
-  let nama = namaInp.value.trim();
-  let price = parseInt(priceInp.value) || 0;
-  
-  // Mengambil status check (true/false)
-  let isTabungan = tabunganInp.checked;
-  let isPengeluaran = pengeluaranInp.checked;
 
-  // 1. Validasi Nama & Harga
-  if (!nama || price <= 0) {
-    message.textContent = 'Masukkan Nama dan Harga terlebih dahulu';
+
+  let nama = namaInp.value;
+  let price = parseInt(priceInp.value);
+  let tabungan = tabunganInp.checked;
+  let pengeluaran = pengeluaranInp.checked;
+
+  if (!user) {
+    
+    const notifElement = document.getElementById('notification');
+    console.log(notifElement)
+
+    if (notifElement) {
+      notifElement.classList.add('showNotif');
+
+
+      setTimeout(() => {
+        notifElement.classList.remove('showNotif');
+      }, 3000);
+    }
+
     return;
-  } 
-  
-  // 2. Validasi Jika Keduanya Dipilih
-  if (isTabungan && isPengeluaran) {
-    message.textContent = 'Anda harus pilih salah satu (Tabungan atau Pengeluaran)';
-    return;
-  } 
-  
-  // 3. Validasi Jika Tidak Ada yang Dipilih
-  if (!isTabungan && !isPengeluaran) {
-    message.textContent = 'Pilih salah satu status terlebih dahulu';
-    return;
+
   }
 
-  // Tentukan tipe untuk disimpan ke history agar lebih mudah dibaca
-  const tipe = isTabungan ? 'Tabungan' : 'Pengeluaran';
 
-  // Simpan ke array table
-  table.push({ 
-    id: Date.now(), // Gunakan timestamp agar ID unik
-    nama, 
-    price, 
-    tipe: tipe 
-  });
+  if (!nama.trim() || !price) {
+    message.textContent = 'Nama & Price tidak boleh kosong'
+    return
+  }
 
-  localStorage.setItem('history', JSON.stringify(table));
-  
-  // Reset Form
-  namaInp.value = "";
-  priceInp.value = "";
-  tabunganInp.checked = false;
-  pengeluaranInp.checked = false;
+  if (!tabungan && !pengeluaran) {
+    message.textContent = 'Status tidak boleh kosong'
+    return
+  }
 
-  loadTable();
-  closeInp();
+  if (tabungan && pengeluaran) {
+    message.textContent = 'Pilih salah satu status'
+    return
+  }
+
+  table.push({ id: table.length + 1, nama, price, tabungan, pengeluaran });
+  localStorage.setItem('history', JSON.stringify(table))
+
+  e.target.reset();
+  closeInp()
 }
-
-// function handelInp(e) {
-//   e.preventDefault()
-//   const namaInp = document.getElementById('namaProduk')
-//   const priceInp = document.getElementById('productPrice');
-//   const tabunganInp = document.getElementById('tabungan');
-//   const pengeluaranInp = document.getElementById('pengeluaran');
-
-//   let nama = namaInp.value;
-//   let price = parseInt(priceInp.value);
-//   let tabungan = tabunganInp.checked;
-//   let pengeluaran = pengeluaranInp.checked;
-
-//   console.log(tabungan)
-
-//   if (!nama.trim() || !price) {
-//     message.textContent = 'Masukan Nama dan Price nya terlibih dahulu'
-//     return
-//   }
-//   if (tabungan && pengeluaran) {
-//     message.textContent = 'Anda harus pilih salah satu'
-//     return
-//   }
-//   // } else if (!tabungan && !pengeluaran) {
-//   //   message.textContent = 'Anda harus memilih salah satu status terlebih dahulu'
-//   //   return
-//   // }
-
-//   table.push({ id: table.length + 1, nama, price, tabungan, pengeluaran })
-//   localStorage.setItem('history', JSON.stringify(table))
-//   console.log(table)
-
-//   namaInp.value = ""
-//   priceInp.value = ""
-//   pengeluaranInp.checked = false
-//   tabunganInp.checked = false
-
-//   loadTable()
-//   closeInp()
-// }
 
 function handleDelete(id) {
   table = table.filter((item) => item.id !== id)
